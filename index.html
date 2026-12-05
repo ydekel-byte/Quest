@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ThePizzaPlace Quest</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-soft: #fff7ed;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --radius: 18px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f97316, #dc2626);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sync-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .sync-live {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: #bbf7d0;
+    }
+
+    .sync-working {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    .sync-error {
+      color: var(--red);
+      background: var(--red-soft);
+      border-color: #fecaca;
+    }
+
+    .profile-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 16px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 15px;
+    }
+
+    .profile-btn {
+      border: none;
+      background: transparent;
+      padding: 11px 8px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .profile-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.09);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-name {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .hero-meta {
+      font-size: 0.83rem;
+      color: #94a3b8;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .points-box {
+      text-align: right;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 9px 15px;
+      border-radius: 15px;
+    }
+
+    .points-num {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #fb923c;
+      line-height: 1.1;
+    }
+
+    .points-lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .milestone-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f97316, #facc15);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .milestone-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .m-step {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .m-step.reached {
+      background: rgba(250, 204, 21, 0.2);
+      border-color: #facc15;
+      color: #fef08a;
+    }
+
+    .m-step.next {
+      border-color: #fb923c;
+      color: #ffffff;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sub-tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .sub-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .badge-count {
+      background: rgba(0, 0, 0, 0.16);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .sub-tab:not(.active) .badge-count {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 800;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .task-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .icon-chore { background: var(--blue-soft); }
+    .icon-extra { background: var(--purple-soft); }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .task-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pts-pill {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .btn-ghost { background: #f1f5f9; color: #334155; }
+    .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+    .btn-sm { padding: 7px 11px; font-size: 0.79rem; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    .form-grid { display: grid; gap: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+      text-align: center;
+    }
+
+    .pin-input {
+      text-align: center;
+      font-size: 1.6rem;
+      letter-spacing: 0.35em;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 60;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .adjuster-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🍕</div>
+        <div>
+          <div class="brand-title">ThePizzaPlace Quest</div>
+          <div class="brand-sub">Live Family Sync</div>
+        </div>
+      </div>
+      <div class="sync-pill sync-working" id="sync-status">⏳ Connecting...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="profile-bar" aria-label="Profile Switcher">
+      <button class="profile-btn active" id="prof-ely" onclick="switchProfile('ely')">🧑 Ely (14)</button>
+      <button class="profile-btn" id="prof-noam" onclick="switchProfile('noam')">🧒 Noam (11)</button>
+      <button class="profile-btn" id="prof-parent" onclick="requestParentMode()">🔒 Parent</button>
+    </nav>
+
+    <div id="app-view"></div>
+  </main>
+
+  <div class="modal-backdrop" id="pin-modal">
+    <div class="modal-box">
+      <div style="font-size: 2.1rem; margin-bottom: 4px;">🔐</div>
+      <h3 style="margin: 0 0 4px;">Parent Mode</h3>
+      <p style="margin: 0; font-size: 0.84rem; color: var(--muted);">Enter 4-digit Parent PIN</p>
+      <input type="password" inputmode="numeric" maxlength="4" id="pin-field" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') submitPin()" />
+      <div id="pin-error" style="color: var(--red); font-size: 0.8rem; font-weight: 700; min-height: 18px; margin-bottom: 8px;"></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button class="btn btn-ghost" onclick="closePinModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FIREBASE_BASE_URL = 'https://thepizzaplace-quest-default-rtdb.firebaseio.com';
+    const STORAGE_KEY = 'thepizzaplace_quest_fb_cache_v1';
+
+    const DEFAULT_STATE = {
+      pin: '2504',
+      updatedAt: 0,
+      kids: {
+        ely: {
+          name: 'Ely',
+          age: 14,
+          points: 0,
+          streak: 0,
+          statuses: {},
+          claimedMilestones: []
+        },
+        noam: {
+          name: 'Noam',
+          age: 11,
+          points: 0,
+          streak: 0,
+          statuses: {},
+          claimedMilestones: []
+        }
+      },
+      tasks: [
+        { id: 'c1', title: 'Make the bed', category: 'chore', points: 10, icon: '🛏️' },
+        { id: 'c2', title: 'Empty dishwasher', category: 'chore', points: 15, icon: '🍽️' },
+        { id: 'c3', title: 'Clear table', category: 'chore', points: 10, icon: '🥣' },
+        { id: 'c4', title: 'Clean table', category: 'chore', points: 10, icon: '🧽' },
+        { id: 'c5', title: 'Tidy rooms', category: 'chore', points: 15, icon: '🧸' },
+        { id: 'c6', title: 'Vacuum', category: 'chore', points: 20, icon: '🧹' },
+        { id: 'c7', title: 'Clean bathroom', category: 'chore', points: 25, icon: '🚿' },
+        { id: 'c8', title: 'Clean toilet', category: 'chore', points: 25, icon: '🚽' },
+        { id: 'e1', title: 'Read Hebrew', category: 'extra', points: 15, icon: '🇮🇱' },
+        { id: 'e2', title: 'Read English', category: 'extra', points: 15, icon: '📚' },
+        { id: 'e3', title: 'Do cursive', category: 'extra', points: 15, icon: '✍️' },
+        { id: 'e4', title: 'Do math', category: 'extra', points: 20, icon: '➗' }
+      ],
+      milestones: [
+        { id: 'm1', points: 100, title: 'Milestone 1 — Mystery Reward', desc: 'Reach 100 points to unlock your first reward!' },
+        { id: 'm2', points: 200, title: 'Milestone 2 — Mystery Reward', desc: 'Reach 200 points for your second unlock!' },
+        { id: 'm3', points: 300, title: 'Milestone 3 — Mystery Reward', desc: 'Reach 300 points for a bigger reward!' },
+        { id: 'm4', points: 400, title: 'Milestone 4 — Mystery Reward', desc: 'Reach 400 points — almost at the top!' },
+        { id: 'm5', points: 500, title: 'Milestone 5 — Grand Mystery Reward', desc: 'Reach 500 points for the ultimate reward!' }
+      ],
+      logs: []
+    };
+
+    function cloneObj(o) {
+      return JSON.parse(JSON.stringify(o));
+    }
+
+    function normalizeState(raw) {
+      const base = cloneObj(DEFAULT_STATE);
+      if (!raw || typeof raw !== 'object') return base;
+      return {
+        ...base,
+        ...raw,
+        kids: {
+          ely: {
+            ...base.kids.ely,
+            ...(raw.kids && raw.kids.ely ? raw.kids.ely : {}),
+            statuses: (raw.kids && raw.kids.ely && raw.kids.ely.statuses) || {},
+            claimedMilestones: (raw.kids && raw.kids.ely && Array.isArray(raw.kids.ely.claimedMilestones)) ? raw.kids.ely.claimedMilestones : []
+          },
+          noam: {
+            ...base.kids.noam,
+            ...(raw.kids && raw.kids.noam ? raw.kids.noam : {}),
+            statuses: (raw.kids && raw.kids.noam && raw.kids.noam.statuses) || {},
+            claimedMilestones: (raw.kids && raw.kids.noam && Array.isArray(raw.kids.noam.claimedMilestones)) ? raw.kids.noam.claimedMilestones : []
+          }
+        },
+        tasks: Array.isArray(raw.tasks) ? raw.tasks : base.tasks,
+        milestones: Array.isArray(raw.milestones) ? raw.milestones : base.milestones,
+        logs: Array.isArray(raw.logs) ? raw.logs : []
+      };
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? normalizeState(JSON.parse(raw)) : cloneObj(DEFAULT_STATE);
+      } catch (e) {
+        return cloneObj(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadLocalCache();
+    let currentProfile = 'ely';
+    let kidSubTab = 'quests';
+    let parentSubTab = 'approvals';
+    let eventSource = null;
+
+    function setSyncStatus(type, text) {
+      const el = document.getElementById('sync-status');
+      if (!el) return;
+      el.className = 'sync-pill ' + type;
+      el.textContent = text;
+    }
+
+    function getDbEndpoint() {
+      const custom = localStorage.getItem('ppq_custom_fb_url');
+      const base = (custom || FIREBASE_BASE_URL).replace(/\/+$/, '');
+      return base + '/questState.json';
+    }
+
+    async function initCloudSync() {
+      const endpoint = getDbEndpoint();
+      setSyncStatus('sync-working', '⏳ Syncing...');
+
+      try {
+        const res = await fetch(endpoint);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const cloudData = await res.json();
+
+        if (cloudData && typeof cloudData === 'object' && cloudData.kids) {
+          state = normalizeState(cloudData);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          render();
+        } else {
+          state.updatedAt = Date.now();
+          await pushToCloud();
+        }
+
+        setSyncStatus('sync-live', '☁️ Live Synced');
+        startLiveStream(endpoint);
+      } catch (err) {
+        setSyncStatus('sync-error', '⚠️ Offline Mode');
+      }
+    }
+
+    function startLiveStream(endpoint) {
+      if (eventSource) eventSource.close();
+      try {
+        eventSource = new EventSource(endpoint);
+        eventSource.addEventListener('put', (e) => {
+          try {
+            const payload = JSON.parse(e.data);
+            if (payload && payload.path === '/' && payload.data) {
+              const incoming = normalizeState(payload.data);
+              if ((incoming.updatedAt || 0) >= (state.updatedAt || 0)) {
+                state = incoming;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                render();
+              }
+            } else if (payload && payload.path && payload.path !== '/') {
+              fetchLatestFromCloud();
+            }
+            setSyncStatus('sync-live', '☁️ Live Synced');
+          } catch (err) {}
+        });
+
+        eventSource.onerror = () => {
+          setSyncStatus('sync-working', '🔄 Reconnecting...');
+        };
+      } catch (err) {
+        setInterval(fetchLatestFromCloud, 4000);
+      }
+    }
+
+    async function fetchLatestFromCloud() {
+      try {
+        const res = await fetch(getDbEndpoint());
+        if (!res.ok) return;
+        const cloudData = await res.json();
+        if (cloudData && cloudData.kids) {
+          state = normalizeState(cloudData);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          setSyncStatus('sync-live', '☁️ Live Synced');
+          render();
+        }
+      } catch (e) {}
+    }
+
+    async function pushToCloud() {
+      setSyncStatus('sync-working', '☁️ Saving...');
+      try {
+        const res = await fetch(getDbEndpoint(), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error('Save failed');
+        setSyncStatus('sync-live', '☁️ Live Synced');
+      } catch (err) {
+        setSyncStatus('sync-error', '⚠️ Sync Failed');
+        showToast('⚠️ Saved locally; check internet connection');
+      }
+    }
+
+    function saveState(msg) {
+      state.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (msg) showToast(msg);
+      render();
+      pushToCloud();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function switchProfile(profile) {
+      currentProfile = profile;
+      document.querySelectorAll('.profile-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('prof-' + profile).classList.add('active');
+      render();
+    }
+
+    function requestParentMode() {
+      if (currentProfile === 'parent') return;
+      document.getElementById('pin-field').value = '';
+      document.getElementById('pin-error').textContent = '';
+      document.getElementById('pin-modal').classList.add('open');
+      setTimeout(() => document.getElementById('pin-field').focus(), 80);
+    }
+
+    function closePinModal() {
+      document.getElementById('pin-modal').classList.remove('open');
+    }
+
+    function submitPin() {
+      const entered = document.getElementById('pin-field').value.trim();
+      if (entered === String(state.pin)) {
+        closePinModal();
+        switchProfile('parent');
+      } else {
+        document.getElementById('pin-error').textContent = 'Incorrect PIN. Try again.';
+      }
+    }
+
+    function toggleTaskDone(kidId, taskId) {
+      const kid = state.kids[kidId];
+      const current = kid.statuses[taskId];
+      if (!current) {
+        kid.statuses[taskId] = 'pending';
+        saveState('Sent to Parent for approval! ⏳');
+      } else if (current === 'pending') {
+        delete kid.statuses[taskId];
+        saveState('Marked incomplete');
+      }
+    }
+
+    function claimMilestone(kidId, milestoneId) {
+      const kid = state.kids[kidId];
+      const m = state.milestones.find(x => x.id === milestoneId);
+      if (!m || kid.points < m.points) return;
+      if (!kid.claimedMilestones.includes(milestoneId)) {
+        kid.claimedMilestones.push(milestoneId);
+        state.logs.unshift({
+          id: 'log_' + Date.now(),
+          kidId,
+          text: 'Unlocked ' + m.title + ' (' + m.points + ' pts)',
+          delta: 0,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        fireConfetti();
+        saveState('🎉 ' + kid.name + ' claimed ' + m.title + '!');
+      }
+    }
+
+    function approveTask(kidId, taskId) {
+      const kid = state.kids[kidId];
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      const prevPts = kid.points;
+      kid.statuses[taskId] = 'approved';
+      kid.points += Number(task.points);
+      kid.streak += 1;
+
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        kidId,
+        text: 'Approved: ' + task.title,
+        delta: +task.points,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+
+      const crossed = state.milestones.some(m => prevPts < m.points && kid.points >= m.points);
+      fireConfetti();
+      saveState(crossed ? '🏆 ' + kid.name + ' hit a new Milestone!' : '✅ Approved +' + task.points + ' pts for ' + kid.name);
+    }
+
+    function rejectTask(kidId, taskId) {
+      const kid = state.kids[kidId];
+      delete kid.statuses[taskId];
+      saveState('↩️ Sent back to ' + kid.name);
+    }
+
+    function resetAllChores() {
+      if (!confirm('Reset all completed and pending checkmarks for both Ely and Noam? (Their points stay safe.)')) return;
+      state.kids.ely.statuses = {};
+      state.kids.noam.statuses = {};
+      saveState('🔄 All chores reset for a fresh start!');
+    }
+
+    function adjustPoints(kidId, amount, reason) {
+      const kid = state.kids[kidId];
+      const delta = Number(amount);
+      if (!delta || isNaN(delta)) return;
+      kid.points = Math.max(0, kid.points + delta);
+      state.logs.unshift({
+        id: 'log_' + Date.now(),
+        kidId,
+        text: reason || (delta > 0 ? 'Parent bonus points' : 'Parent point adjustment'),
+        delta,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      if (delta > 0) fireConfetti();
+      saveState((delta > 0 ? '+' : '') + delta + ' pts updated for ' + kid.name);
+    }
+
+    function handleCustomAdjust(kidId) {
+      const val = parseInt(document.getElementById('adj-val-' + kidId).value, 10);
+      const note = document.getElementById('adj-note-' + kidId).value.trim();
+      if (!val || isNaN(val)) {
+        showToast('Enter a valid point number');
+        return;
+      }
+      adjustPoints(kidId, val, note || undefined);
+    }
+
+    function addTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-task-title').value.trim();
+      const category = document.getElementById('new-task-cat').value;
+      const points = parseInt(document.getElementById('new-task-pts').value, 10) || 10;
+      const icon = document.getElementById('new-task-icon').value.trim() || (category === 'chore' ? '⭐' : '📖');
+      if (!title) return;
+      state.tasks.push({ id: 't_' + Date.now(), title, category, points, icon });
+      saveState('➕ Added "' + title + '"');
+    }
+
+    function deleteTask(taskId) {
+      state.tasks = state.tasks.filter(t => t.id !== taskId);
+      delete state.kids.ely.statuses[taskId];
+      delete state.kids.noam.statuses[taskId];
+      saveState('🗑️ Task removed');
+    }
+
+    function updateMilestone(mId) {
+      const m = state.milestones.find(x => x.id === mId);
+      if (!m) return;
+      const pts = parseInt(document.getElementById('m-pts-' + mId).value, 10);
+      const title = document.getElementById('m-title-' + mId).value.trim();
+      const desc = document.getElementById('m-desc-' + mId).value.trim();
+      if (pts > 0) m.points = pts;
+      if (title) m.title = title;
+      m.desc = desc;
+      saveState('💾 Milestone updated');
+    }
+
+    function updatePin() {
+      const np = document.getElementById('new-pin-input').value.trim();
+      if (!/^\d{4}$/.test(np)) {
+        showToast('PIN must be exactly 4 digits');
+        return;
+      }
+      state.pin = np;
+      saveState('🔐 Parent PIN updated');
+    }
+
+    function saveCustomFirebaseUrl() {
+      const val = document.getElementById('fb-url-input').value.trim();
+      if (!val || !val.startsWith('http')) {
+        showToast('Enter a valid https://...firebaseio.com URL');
+        return;
+      }
+      localStorage.setItem('ppq_custom_fb_url', val);
+      showToast('☁️ Reconnecting to Firebase...');
+      initCloudSync();
+    }
+
+    function factoryReset() {
+      if (!confirm('Reset everything back to zero across ALL phones?')) return;
+      state = cloneObj(DEFAULT_STATE);
+      saveState('Factory reset complete');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const container = document.getElementById('app-view');
+      container.innerHTML = currentProfile === 'parent' ? renderParentView() : renderKidView(currentProfile);
+    }
+
+    function renderKidView(kidId) {
+      const kid = state.kids[kidId];
+      const sortedMilestones = [...state.milestones].sort((a, b) => a.points - b.points);
+      const nextMilestone = sortedMilestones.find(m => kid.points < m.points) || sortedMilestones[sortedMilestones.length - 1];
+      const idx = sortedMilestones.findIndex(m => m.id === nextMilestone.id);
+      const prevTarget = idx > 0 ? sortedMilestones[idx - 1].points : 0;
+
+      const pct = kid.points >= nextMilestone.points
+        ? 100
+        : Math.min(100, Math.max(4, Math.round(((kid.points - prevTarget) / (nextMilestone.points - prevTarget)) * 100)));
+
+      const chores = state.tasks.filter(t => t.category === 'chore');
+      const extras = state.tasks.filter(t => t.category === 'extra');
+      const kidLogs = state.logs.filter(l => l.kidId === kidId);
+
+      let bodyHtml = '';
+
+      if (kidSubTab === 'quests') {
+        bodyHtml = '<div class="section-title"><span>🏠 Daily &amp; Weekly Chores</span><span>' + chores.filter(t => kid.statuses[t.id] === 'approved').length + '/' + chores.length + ' Done</span></div>' +
+          chores.map(t => renderKidTaskCard(kidId, t)).join('') +
+          '<div class="section-title"><span>📚 Extracurricular Learning</span><span>' + extras.filter(t => kid.statuses[t.id] === 'approved').length + '/' + extras.length + ' Done</span></div>' +
+          extras.map(t => renderKidTaskCard(kidId, t)).join('');
+      } else if (kidSubTab === 'milestones') {
+        bodyHtml = '<div class="section-title"><span>🏆 100 – 500 Point Milestone Ladder</span></div>' +
+          sortedMilestones.map((m, i) => {
+            const reached = kid.points >= m.points;
+            const claimed = kid.claimedMilestones.includes(m.id);
+            const action = claimed
+              ? '<span style="font-size:0.78rem; font-weight:800; color:var(--green);">✓ Unlocked</span>'
+              : reached
+                ? '<button class="btn btn-primary btn-sm" onclick="claimMilestone(\'' + kidId + '\', \'' + m.id + '\')">Claim!</button>'
+                : '<span style="font-size:0.78rem; font-weight:700; color:var(--muted);">' + (m.points - kid.points) + ' pts left</span>';
+            return '<div class="card" style="border-color:' + (reached ? '#fde047' : 'var(--border)') + '; background:' + (reached ? '#fefce8' : 'var(--card)') + ';"><div class="task-row"><div class="task-info"><div class="task-icon" style="background:' + (reached ? '#fef08a' : '#f1f5f9') + '; font-weight:800; font-size:0.95rem;">' + (reached ? '🏆' : 'M' + (i + 1)) + '</div><div><div class="task-title">' + escapeHtml(m.title) + '</div><div class="task-sub">' + escapeHtml(m.desc) + ' • <strong>' + m.points + ' pts</strong></div></div></div><div>' + action + '</div></div></div>';
+          }).join('');
+      } else {
+        bodyHtml = '<div class="section-title"><span>📜 Recent Activity</span></div>' +
+          (kidLogs.length === 0
+            ? '<div class="empty-state">No points logged yet. Complete a quest to get started!</div>'
+            : kidLogs.slice(0, 20).map(l => '<div class="card"><div class="task-row"><div><div class="task-title" style="font-size:0.88rem;">' + escapeHtml(l.text) + '</div><div class="task-sub">' + l.time + '</div></div>' + (l.delta !== 0 ? '<span class="pts-pill">' + (l.delta > 0 ? '+' : '') + l.delta + ' pts</span>' : '') + '</div></div>').join(''));
+      }
+
+      return '<section class="hero-card"><div class="hero-top"><div><h2 class="hero-name">' + kid.name + '\'s Quest Board</h2><div class="hero-meta">🔥 ' + kid.streak + ' completed quests • Goal: ' + nextMilestone.points + ' pts</div></div><div class="points-box"><div class="points-num">' + kid.points + '</div><div class="points-lbl">Points</div></div></div><div class="milestone-header"><span>Next: ' + escapeHtml(nextMilestone.title) + '</span><span>' + kid.points + ' / ' + nextMilestone.points + ' pts</span></div><div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div><div class="milestone-steps">' +
+        sortedMilestones.map((m, idx) => '<div class="m-step ' + (kid.points >= m.points ? 'reached' : '') + ' ' + (m.id === nextMilestone.id && kid.points < m.points ? 'next' : '') + '">M' + (idx + 1) + '<br>' + m.points + '</div>').join('') +
+        '</div></section><div class="sub-tabs"><button class="sub-tab ' + (kidSubTab === 'quests' ? 'active' : '') + '" onclick="kidSubTab=\'quests\'; render()">📋 Quests</button><button class="sub-tab ' + (kidSubTab === 'milestones' ? 'active' : '') + '" onclick="kidSubTab=\'milestones\'; render()">🏆 Milestones</button><button class="sub-tab ' + (kidSubTab === 'history' ? 'active' : '') + '" onclick="kidSubTab=\'history\'; render()">📜 History</button></div>' + bodyHtml;
+    }
+
+    function renderKidTaskCard(kidId, task) {
+      const status = state.kids[kidId].statuses[task.id];
+      const actionHtml = !status
+        ? '<button class="btn btn-primary btn-sm" onclick="toggleTaskDone(\'' + kidId + '\', \'' + task.id + '\')">Mark Done</button>'
+        : status === 'pending'
+          ? '<button class="btn btn-amber btn-sm" onclick="toggleTaskDone(\'' + kidId + '\', \'' + task.id + '\')">⏳ Pending</button>'
+          : '<span style="color:var(--green); font-weight:800; font-size:0.82rem;">✅ Approved</span>';
+      return '<div class="card" style="opacity:' + (status === 'approved' ? '0.78' : '1') + ';"><div class="task-row"><div class="task-info"><div class="task-icon ' + (task.category === 'chore' ? 'icon-chore' : 'icon-extra') + '">' + task.icon + '</div><div><div class="task-title">' + escapeHtml(task.title) + '</div><div class="task-sub"><span class="pts-pill">+' + task.points + ' pts</span></div></div></div><div>' + actionHtml + '</div></div></div>';
+    }
+
+    function renderParentView() {
+      const pendingItems = [];
+      ['ely', 'noam'].forEach(kidId => {
+        const kid = state.kids[kidId];
+        state.tasks.forEach(task => {
+          if (kid.statuses[task.id] === 'pending') pendingItems.push({ kidId, kidName: kid.name, task });
+        });
+      });
+
+      let tabContent = '';
+      if (parentSubTab === 'approvals') {
+        tabContent = '<div class="section-title"><span>⏳ Waiting for Parent Approval</span><span>' + pendingItems.length + ' pending</span></div>' +
+          (pendingItems.length === 0
+            ? '<div class="empty-state">No tasks waiting for approval right now.</div>'
+            : pendingItems.map(item => '<div class="card"><div class="task-row"><div class="task-info"><div class="task-icon ' + (item.task.category === 'chore' ? 'icon-chore' : 'icon-extra') + '">' + item.task.icon + '</div><div><div class="task-title">' + escapeHtml(item.task.title) + '</div><div class="task-sub"><strong>' + item.kidName + '</strong> • <span class="pts-pill">+' + item.task.points + ' pts</span></div></div></div><div style="display:flex; gap:6px;"><button class="btn btn-danger btn-sm" onclick="rejectTask(\'' + item.kidId + '\', \'' + item.task.id + '\')">Redo</button><button class="btn btn-green btn-sm" onclick="approveTask(\'' + item.kidId + '\', \'' + item.task.id + '\')">Approve</button></div></div></div>').join('')) +
+          '<div class="section-title" style="margin-top:22px;"><span>⚡ Quick Point Adjuster</span></div>' +
+          ['ely', 'noam'].map(kidId => {
+            const kid = state.kids[kidId];
+            return '<div class="card"><div class="adjuster-card"><div><div style="font-weight:800; font-size:0.98rem;">' + kid.name + ' (' + kid.age + ')</div><div style="font-size:0.8rem; color:var(--muted);">Current balance: <strong>' + kid.points + ' pts</strong></div></div><div style="display:flex; gap:6px;"><button class="btn btn-danger btn-sm" onclick="adjustPoints(\'' + kidId + '\', -5)">-5</button><button class="btn btn-green btn-sm" onclick="adjustPoints(\'' + kidId + '\', 5)">+5</button><button class="btn btn-primary btn-sm" onclick="adjustPoints(\'' + kidId + '\', 10)">+10</button></div></div><div style="display:grid; grid-template-columns: 90px 1fr auto; gap:8px;"><input type="number" id="adj-val-' + kidId + '" placeholder="+/- pts" /><input type="text" id="adj-note-' + kidId + '" placeholder="Optional note" /><button class="btn btn-ghost btn-sm" onclick="handleCustomAdjust(\'' + kidId + '\')">Apply</button></div></div>';
+          }).join('');
+      } else if (parentSubTab === 'tasks') {
+        tabContent = '<div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:12px;"><div><div class="task-title">Reset All Chores</div><div class="task-sub">Clears checkmarks for Ely &amp; Noam without changing points.</div></div><button class="btn btn-amber btn-sm" onclick="resetAllChores()">🔄 Reset All</button></div>' +
+          '<div class="section-title"><span>➕ Add New Chore or Quest</span></div>' +
+          '<form class="card form-grid" onsubmit="addTask(event)"><div><label>Task Name</label><input type="text" id="new-task-title" placeholder="e.g., Practice piano" required /></div><div class="form-row"><div><label>Category</label><select id="new-task-cat"><option value="chore">🏠 Chore</option><option value="extra">📚 Extracurricular</option></select></div><div><label>Points</label><input type="number" id="new-task-pts" value="15" min="1" max="500" required /></div></div><div class="form-row"><div><label>Emoji Icon</label><input type="text" id="new-task-icon" placeholder="🎹" maxlength="4" /></div><div style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary btn-block">Add Quest</button></div></div></form>' +
+          '<div class="section-title"><span>📋 Active Quests (' + state.tasks.length + ')</span></div>' +
+          state.tasks.map(t => '<div class="card"><div class="task-row"><div class="task-info"><div class="task-icon ' + (t.category === 'chore' ? 'icon-chore' : 'icon-extra') + '">' + t.icon + '</div><div><div class="task-title">' + escapeHtml(t.title) + '</div><div class="task-sub">' + (t.category === 'chore' ? 'Chore' : 'Extracurricular') + ' • <span class="pts-pill">' + t.points + ' pts</span></div></div></div><button class="btn btn-danger btn-sm" onclick="deleteTask(\'' + t.id + '\')">Delete</button></div></div>').join('');
+      } else if (parentSubTab === 'milestones') {
+        tabContent = '<div class="section-title"><span>🏆 Edit Milestone Targets &amp; Rewards</span></div>' +
+          state.milestones.map((m, idx) => '<div class="card form-grid"><div style="font-weight:800; font-size:0.86rem; color:var(--primary-dark);">Milestone #' + (idx + 1) + '</div><div class="form-row"><div><label>Points Needed</label><input type="number" id="m-pts-' + m.id + '" value="' + m.points + '" /></div><div><label>Reward Title</label><input type="text" id="m-title-' + m.id + '" value="' + escapeHtml(m.title) + '" /></div></div><div><label>Description</label><input type="text" id="m-desc-' + m.id + '" value="' + escapeHtml(m.desc) + '" /></div><button class="btn btn-primary btn-sm" onclick="updateMilestone(\'' + m.id + '\')">Save Milestone</button></div>').join('');
+      } else {
+        const activeUrl = localStorage.getItem('ppq_custom_fb_url') || FIREBASE_BASE_URL;
+        tabContent = '<div class="section-title"><span>☁️ Live Cloud Sync Connection</span></div><div class="card form-grid"><div><div class="task-title">Firebase Realtime Database URL</div><div class="task-sub">All phones connected to this database sync automatically.</div></div><input type="url" id="fb-url-input" value="' + escapeHtml(activeUrl) + '" /><div class="form-row"><button class="btn btn-ghost" onclick="fetchLatestFromCloud(); showToast(\'🔄 Refreshed\')">🔄 Force Refresh</button><button class="btn btn-primary" onclick="saveCustomFirebaseUrl()">Save &amp; Reconnect</button></div></div><div class="section-title"><span>🔐 Security &amp; Reset</span></div><div class="card form-grid"><div style="display:grid; grid-template-columns:1fr auto; gap:8px; align-items:end;"><div><label>Change Parent PIN (4 digits)</label><input type="text" inputmode="numeric" maxlength="4" id="new-pin-input" value="' + state.pin + '" /></div><button class="btn btn-primary" onclick="updatePin()">Save PIN</button></div><button class="btn btn-danger btn-block" style="margin-top:6px;" onclick="factoryReset()">⚠️ Factory Reset Everything</button></div>';
+      }
+
+      return '<section class="hero-card" style="padding:16px 20px;"><div style="display:flex; justify-content:space-between; align-items:center;"><div><h2 class="hero-name" style="font-size:1.2rem;">Parent Control Center</h2><div class="hero-meta">Ely: <strong>' + state.kids.ely.points + ' pts</strong> • Noam: <strong>' + state.kids.noam.points + ' pts</strong></div></div><button class="btn btn-ghost btn-sm" onclick="switchProfile(\'ely\')">Exit Parent</button></div></section><div class="sub-tabs"><button class="sub-tab ' + (parentSubTab === 'approvals' ? 'active' : '') + '" onclick="parentSubTab=\'approvals\'; render()">✅ Approvals <span class="badge-count">' + pendingItems.length + '</span></button><button class="sub-tab ' + (parentSubTab === 'tasks' ? 'active' : '') + '" onclick="parentSubTab=\'tasks\'; render()">📋 Manage Tasks</button><button class="sub-tab ' + (parentSubTab === 'milestones' ? 'active' : '') + '" onclick="parentSubTab=\'milestones\'; render()">🏆 Milestones</button><button class="sub-tab ' + (parentSubTab === 'sync' ? 'active' : '') + '" onclick="parentSubTab=\'sync\'; render()">⚙️ Settings &amp; Sync</button></div>' + tabContent;
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#f97316', '#facc15', '#22c55e', '#3b82f6', '#a855f7', '#ef4444'];
+      const pieces = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        r: 4 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2 + Math.random() * 4,
+        vy: 3 + Math.random() * 5,
+        rot: Math.random() * 360
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 6;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 70) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    render();
+    initCloudSync();
+  </script>
+</body>
+</html>
